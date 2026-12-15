@@ -80,7 +80,8 @@ class Evaluator(Transformer_NonRecursive):
         try:
             value.encode("utf-8")
         except UnicodeEncodeError as error:
-            raise ConfigError(position, "некорректный символ Unicode") from error
+            message = "некорректный символ Unicode"
+            raise ConfigError(position, message) from error
         return value
 
     def array(self, _position, *values):
